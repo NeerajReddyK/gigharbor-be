@@ -1,0 +1,34 @@
+
+not sure about jsonb in Prisma. using this for skills in user model. might cause an issue. should check.
+
+
+client token:
+eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6Im5lZXJhakBjbGllbnQuY29tIiwiaWQiOiI5OWI4MDc4My1jNDUzLTQxZDEtODkzYi1mMTk0YTE3YWYxNzkiLCJpYXQiOjE3NzI4NzA2NDh9.o0HkFw4TlWW4gTRg7gnC1__FnOYS0IKAjQxuUtNKO-E
+
+freelancer token: 
+eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6Im5lZXJhakBmcmVlbGFuY2VyLmNvbSIsImlkIjoiZTg0ODk0ODUtNDBlMi00Mjk1LTkyNjMtOTIyODI1YmI5YjExIiwiaWF0IjoxNzcyODcwNjA2fQ.G21J8DC8N-2RSl8OVA7iDndyvcvGMmvcg6ZzvHzwdJ4
+
+freelancer 2 token:
+
+projectId by client:
+c53fe0f1-f49f-4a84-a9f6-908c419b3701
+
+proposalId by freelancer:
+76594bb8-51c0-4729-aad5-345bebdda86c
+
+milestone 1:
+67c19c55-1d4e-4dc7-a681-74bb51106271
+milestone 2:
+23d9b1b4-31a6-4c68-90c2-d0975de5d278
+milestone 3: 
+5f39c438-8ba0-4c34-af1b-0ac323cd0703
+
+
+As Steve Jobs said, its all about connecting the dots backward.
+Software Jobs can't be eliminated entirely however. Even if 40% of the jobs are reduced, 60% still stay.
+
+I think the answer that GPT used to provide a year ago and now are almost the same but thinking, chain of thoughts
+and other have made the output better. under the hood the model is almost same.
+for the past year they have made outputs better by questioning the GPT till the answer is acceptable.
+Now, going further this might not be the case because we are asking agents enough number of times.
+There are some things agents can't figure out genuinely. So, there will not be a market where agents generate complete code. 

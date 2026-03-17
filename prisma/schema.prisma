@@ -1,0 +1,171 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum roleEnum {
+  client
+  freelancer
+}
+
+model User {
+  id          String    @id @default(uuid())
+  name        String
+  email       String    @unique
+  password    String
+  role        roleEnum
+  bio         String?
+  skills      Json[]      @default([])  // not sure about this, might cause an issue.
+  hourly_rate Decimal?     @db.Decimal(10, 2)
+  profile_image String?
+  created_at   DateTime   @default(now())
+
+  services     Services[]
+  projects     Projects[]
+  proposals    Proposals[]
+  freelancer   Contracts[]   @relation("freelancer")
+  client       Contracts[]   @relation("client")
+  reviewer     Reviews[]     @relation("reviewer")
+  reviewee     Reviews[]     @relation("reviewee")
+}
+
+enum PricingEnum  {
+  fixed
+  hourly
+}
+
+model Services {
+  id          String    @id @default(uuid())
+  freelancer_id String  
+  title       String
+  description String
+  category    String
+  pricing_type PricingEnum
+  price        Decimal      @db.Decimal(10, 2)
+  delivery_days Int
+  rating       Decimal      @db.Decimal(2, 1) @default(0.0)
+  total_reviews Int         @default(0)
+  created_at    DateTime    @default(now())
+
+  user        User    @relation(fields: [freelancer_id], references: [id])
+}
+
+enum ProjectStatusEnum {
+  open
+  in_progress
+  completed
+  cancelled
+}
+
+model Projects {
+  id            String            @id @default(uuid())
+  client_id     String
+  title         String
+  description   String
+  category      String
+  budget_min    Decimal           @db.Decimal(10, 2)
+  budget_max    Decimal           @db.Decimal(10, 2)
+  deadline      DateTime
+  status        ProjectStatusEnum @default(open)
+  required_skills Json[]          @default([])
+  created_at    DateTime          @default(now())
+
+  user          User              @relation(fields: [client_id], references: [id])
+
+  proposals     Proposals[]
+  contracts     Contracts[]
+}
+
+enum ProposalStatusEnum {
+  pending
+  accepted
+  rejected
+}
+
+model Proposals {
+  id            String        @id @default(uuid())
+  project_id    String
+  freelancer_id String
+  cover_letter  String
+  proposed_price  Decimal     @db.Decimal(10, 2)
+  estimated_duration  Int
+  status        ProposalStatusEnum  @default(pending)      
+  submitted_at   DateTime     @default(now())
+  @@unique([project_id, freelancer_id])
+
+  project       Projects      @relation(fields: [project_id], references: [id], onDelete: Cascade)
+  user          User          @relation(fields: [freelancer_id], references: [id])
+}
+
+enum ContractStatusEnum {
+  active
+  completed
+  cancelled
+}
+
+model Contracts {
+  id            String        @id @default(uuid())
+  project_id    String
+  freelancer_id String
+  client_id     String
+  total_amount  Decimal       @db.Decimal(10, 2)
+  status        ContractStatusEnum
+  started_at    DateTime      @default(now())
+  completed_at  DateTime?
+  @@unique([project_id])
+
+  project       Projects      @relation(fields: [project_id], references: [id])
+  freelancer    User          @relation("freelancer",fields: [freelancer_id], references: [id])
+  client        User          @relation("client", fields: [client_id], references: [id])
+
+  milestones    Milestones[]
+  reviews       Reviews[]
+}
+
+enum MilestoneEnum {
+  pending
+  submitted
+  approved
+  rejected
+}
+
+model Milestones {
+  id          String        @id   @default(uuid())
+  contract_id String
+  title       String
+  description String
+  amount      Decimal       @db.Decimal(10, 2)
+  due_date    DateTime
+  order_index Int
+  status      MilestoneEnum
+  submitted_at  DateTime?
+  approved_at   DateTime?
+  @@unique([contract_id, order_index])
+
+  contract    Contracts     @relation(fields: [contract_id], references: [id], onDelete: Cascade)
+}
+
+model Reviews {
+  id          String        @id   @default(uuid())
+  contract_id String
+  reviewer_id String
+  reviewee_id String
+  rating      Int           
+  comment     String
+  created_at  DateTime      @default(now())
+  @@unique([contract_id, reviewer_id])
+
+  contract    Contracts     @relation(fields: [contract_id], references: [id])
+  reviewer    User          @relation("reviewer", fields: [reviewer_id], references: [id])
+  reviewee    User          @relation("reviewee", fields: [reviewee_id], references: [id])
+}
